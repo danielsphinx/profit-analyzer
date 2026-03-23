@@ -1,0 +1,116 @@
+# ============================================================
+# Profit Analyzer Configuration
+# ============================================================
+# Adding a new wholesaler or marketplace? Just add a config block below.
+# All file paths, column mappings, and fee structures are here.
+# ============================================================
+
+wholesalers:
+  ams:
+    name: "AMS"
+    feed_paths:
+      - "G:\\Automation Google Drive\\Wholesale UI CSVs\\AMS\\Feed Version\\"
+      - "G:\\Automation Google Drive\\Wholesale UI CSVs\\AMS\\Feed Version Non Music\\"
+    bundles_file: "G:\\Automation Google Drive\\Wholesale UI CSVs\\DUPS AND BUNDLES\\AMS\\All DUPS AND BUNDLES Products Shopify For Converting.csv"
+    cost_column: "Metafield: my_fields.variant_cost_plus_fees [single_line_text_field]"
+    sku_column: "Variant SKU"
+    title_column: "Title"
+    shopify_price_free_shipping: "Variant Price With Shipping Included"
+    shopify_price_paid_shipping: "Variant Price"
+    shipping_cost: 6.00
+    discount_rate: 0.01
+    bundle_identifier: "-B-"
+    bundle_count_column: "Bundle Item Count"
+    bundle_surcharge_per_extra_unit: 1.00
+    sku_prefix: "AMS-"
+
+  vast:
+    name: "Vast"
+    feed_paths:
+      - "G:\\Automation Google Drive\\Wholesale UI CSVs\\Vast\\Merged Data\\"
+    bundles_file: null
+    cost_column: "Metafield: my_fields.variant_cost_plus_fees [single_line_text_field]"
+    sku_column: "Variant SKU"
+    title_column: "Title"
+    shopify_price_free_shipping: "Variant Price With Shipping Included"
+    shopify_price_paid_shipping: "Variant Price"
+    shipping_cost: 7.00
+    discount_rate: 0.0
+    bundle_identifier: null
+    bundle_count_column: null
+    bundle_surcharge_per_extra_unit: 0.0
+    sku_prefix: "VAST-"
+
+marketplaces:
+  amazon:
+    name: "Amazon"
+    file_path: "G:\\Automation Google Drive\\Marketplace Exported Inventory\\Amazon Full Inventory Export\\Amazon Inventory Export.csv"
+    sku_column: "seller-sku"
+    price_column: "price"
+    fee_formula: "(price * 0.15) + 1.80"
+    file_type: "csv"
+
+  ebay:
+    name: "eBay"
+    file_path: "G:\\Automation Google Drive\\Marketplace Exported Inventory\\Ebay Full Inventory Export\\Ebay Inventory Export.csv"
+    sku_column: "Custom label (SKU)"
+    price_column: "Start price"
+    fee_formula: "price * 0.157"
+    file_type: "csv"
+
+  temu:
+    name: "Temu"
+    file_path: "G:\\Automation Google Drive\\Marketplace Exported Inventory\\Temu Full Inventory Export\\Temu Merged Inventory Export\\Merged_Temu_Inventory.xlsx"
+    sku_column: "SKU"
+    price_column: "Base price"
+    fee_formula: "0"
+    file_type: "xlsx"
+
+  walmart:
+    name: "Walmart"
+    file_path: "G:\\Automation Google Drive\\Marketplace Exported Inventory\\Walmart Full Inventory Exports\\API Python Generated Merged Exports\\Merged Price And Quantity Walmart Export.csv"
+    sku_column: "WalmartExportSku"
+    price_column: "Amount"
+    fee_formula: "price * 0.15"
+    file_type: "csv"
+
+shopify_stores:
+  book_delivered:
+    name: "Book Delivered"
+    export_file: "G:\\Automation Google Drive\\Shopify Inventory Exports\\All Products Exports\\Book Delivered All Products Export.csv"
+    sku_column: "Variant SKU"
+    price_column: "Variant Price"
+    free_shipping: false
+    customer_shipping_charge: 6.99
+    shopify_processing_fee: 0.0
+
+order_history:
+  wholesalers:
+    ams:
+      file_path: "G:\\Automation Google Drive\\Order Exports\\Completed Orders\\AMS\\Completed Orders With Profit.csv"
+      sku_column: "Order SKU"
+      sku_prefix: "AMS-"
+      channel_column: "Sales Channel"
+      date_column: "Date"
+      datetime_column: "Date Time Ordered"
+      revenue_columns:
+        primary: "Order Earnings"
+        fallback: "Price"
+        checkout: "Actual Checkout Cost"
+      cost_column: "Full Items Cost Without Base Shipping For Profit Calculation"
+      estimated_profit_column: "Estimated Profit"
+      shipping_charge_column: "Shipping"
+      order_id_column: "Order ID"
+      status_column: "Order Status"
+      cancel_flag_column: "Buyer Requested Cancel"
+      replacement_flag_column: "Is Replacement Order"
+
+historical:
+  db_path: "data/history.db"
+  snapshot_retention_days: 365
+  margin_alert_threshold_pct: 5
+  margin_alert_window_days: 7
+
+# Data directory for sample/demo data (set to "sample_data" for development)
+data_dir: "sample_data"
+use_sample_data: true

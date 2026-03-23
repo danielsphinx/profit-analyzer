@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Per-SKU, Per-Channel Profit Estimation Dashboard for multi-channel e-commerce">
+  <title>Profit Analyzer — Multi-Channel Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>📊</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">📊</div>
+          <div class="logo-text">
+            <h1>Profit Analyzer</h1>
+            <span>Multi-Channel Dashboard</span>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-item active" data-page="dashboard" id="nav-dashboard">
+            <span class="icon">🏠</span> Dashboard
+          </div>
+          <div class="nav-item" data-page="skus" id="nav-skus">
+            <span class="icon">📦</span> SKU Explorer
+          </div>
+          <div class="nav-item" data-page="performers" id="nav-performers">
+            <span class="icon">🏆</span> Top Performers
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis</div>
+          <div class="nav-item" data-page="channels" id="nav-channels">
+            <span class="icon">🔀</span> Channel Matrix
+          </div>
+          <div class="nav-item" data-page="orders" id="nav-orders">
+            <span class="icon">📋</span> Order History
+          </div>
+          <div class="nav-item" data-page="validation" id="nav-validation">
+            <span class="icon">✅</span> Estimate vs Actual
+          </div>
+          <div class="nav-item" data-page="shipping" id="nav-shipping">
+            <span class="icon">🚚</span> Shipping Insights
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Intelligence</div>
+          <div class="nav-item" data-page="undefined" id="nav-undefined">
+            <span class="icon">🔍</span> Pricing Issues
+          </div>
+          <div class="nav-item" data-page="breakeven" id="nav-breakeven">
+            <span class="icon">⚖️</span> Break-Even
+          </div>
+          <div class="nav-item" data-page="alerts" id="nav-alerts">
+            <span class="icon">🔔</span> Alerts
+            <span class="badge hidden" id="alert-badge">0</span>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tools</div>
+          <div class="nav-item" data-page="export" id="nav-export">
+            <span class="icon">📥</span> Export Center
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Pages are injected here by JS -->
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

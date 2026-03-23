@@ -1,0 +1,189 @@
+{
+  "use_sample_data": false,
+  "data_dir": "sample_data",
+
+  "_comment_paths": "base_path_map maps OS-specific roots. The config_loader auto-detects which OS is running and resolves paths accordingly. On macOS it uses the TrueNAS SMB mount; on Windows it uses G:\\",
+  "base_path_map": {
+    "windows": "G:\\",
+    "macos": "/Volumes/Offline Files Backed Up/"
+  },
+
+  "wholesalers": {
+    "ams": {
+      "name": "AMS",
+      "feed_paths": [
+        "Automation Google Drive/Wholesale UI CSVs/AMS/Feed Version/"
+      ],
+      "bundles_file": "Automation Google Drive/Wholesale UI CSVs/DUPS AND BUNDLES/AMS/All DUPS AND BUNDLES Products Shopify For Converting.csv",
+      "cost_column": "Metafield: my_fields.variant_cost_plus_fees [single_line_text_field]",
+      "sku_column": "Variant SKU",
+      "title_column": "Title",
+      "shopify_price_free_shipping": "Variant Price With Shipping Included",
+      "shopify_price_paid_shipping": "Variant Price",
+      "shipping_cost": 6.00,
+      "discount_rate": 0.01,
+      "bundle_identifier": "-B-",
+      "bundle_count_column": "Bundle Item Count",
+      "bundle_surcharge_per_extra_unit": 1.00,
+      "sku_prefix": "AMS-"
+    },
+    "vast": {
+      "name": "Vast",
+      "feed_paths": [
+        "Automation Google Drive/Wholesale UI CSVs/Vast/Merged Data/"
+      ],
+      "bundles_file": null,
+      "cost_column": "Metafield: my_fields.variant_cost_plus_fees [single_line_text_field]",
+      "sku_column": "Variant SKU",
+      "title_column": "Title",
+      "shopify_price_free_shipping": "Variant Price With Shipping Included",
+      "shopify_price_paid_shipping": "Variant Price",
+      "shipping_cost": 7.00,
+      "discount_rate": 0.0,
+      "bundle_identifier": null,
+      "bundle_count_column": null,
+      "bundle_surcharge_per_extra_unit": 0.0,
+      "sku_prefix": "VAST-"
+    }
+  },
+  "marketplaces": {
+    "amazon": {
+      "name": "Amazon",
+      "file_path": "Automation Google Drive/Marketplace Exported Inventory/Amazon Full Inventory Export/Amazon Inventory Export.csv",
+      "sku_column": "seller-sku",
+      "price_column": "price",
+      "quantity_column": "quantity",
+      "fee_formula": "(price * 0.15) + 1.80",
+      "file_type": "csv"
+    },
+    "ebay": {
+      "name": "eBay",
+      "file_path": "Automation Google Drive/Marketplace Exported Inventory/Ebay Full Inventory Export/Ebay Inventory Export.csv",
+      "sku_column": "Custom label (SKU)",
+      "price_column": "Start price",
+      "quantity_column": "Available quantity",
+      "fee_formula": "price * 0.157",
+      "file_type": "csv"
+    },
+    "temu": {
+      "name": "Temu",
+      "file_path": "Automation Google Drive/Marketplace Exported Inventory/Temu Full Inventory Export/Temu Merged Inventory Export/Merged_Temu_Inventory.xlsx",
+      "sku_column": "SKU",
+      "price_column": "Base price",
+      "quantity_column": "quantity",
+      "fee_formula": "0",
+      "file_type": "xlsx"
+    },
+    "walmart": {
+      "name": "Walmart",
+      "file_path": "Automation Google Drive/Marketplace Exported Inventory/Walmart Full Inventory Exports/API Python Generated Merged Exports/Merged Price And Quantity Walmart Export.csv",
+      "sku_column": "WalmartExportSku",
+      "price_column": "Amount",
+      "quantity_column": "availToSellQty",
+      "fee_formula": "(price * 0.15) + 1.80",
+      "file_type": "csv"
+    }
+  },
+  "shopify_stores": {
+    "book_delivered": {
+      "name": "Book Delivered",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Book Delivered All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "bundle_music": {
+      "name": "Bundle Music",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Bundle Music All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "classical_lps": {
+      "name": "Classical LPS",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Classical LPS All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "country_lps": {
+      "name": "Country LPS",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Country LPS All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "jewelry_mazal": {
+      "name": "Jewelry Mazal",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Jewelry Mazal All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "lp_jazz": {
+      "name": "LP Jazz",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/LP Jazz All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "rock_and_roll_vinyl": {
+      "name": "Rock And Roll Vinyl",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Rock And Roll Vinyl All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    },
+    "weekly_hype": {
+      "name": "Weekly Hype",
+      "export_file": "Automation Google Drive/Shopify Inventory Exports/All Products Exports/Weekly Hype All Products Export.csv",
+      "sku_column": "Variant SKU",
+      "price_column": "Variant Price",
+      "free_shipping": false,
+      "customer_shipping_charge": 6.99,
+      "shopify_processing_fee": 0.10
+    }
+  },
+  "order_history": {
+    "wholesalers": {
+      "ams": {
+        "file_path": "Automation Google Drive/Order Exports/Completed Orders/AMS/Completed Orders With Profit.csv",
+        "sku_column": "Order SKU",
+        "sku_prefix": "AMS-",
+        "channel_column": "Sales Channel",
+        "date_column": "Date",
+        "datetime_column": "Date Time Ordered",
+        "revenue_columns": {
+          "primary": "Order Earnings",
+          "fallback": "Price",
+          "checkout": "Actual Checkout Cost"
+        },
+        "cost_column": "Full Items Cost Without Base Shipping For Profit Calculation",
+        "estimated_profit_column": "Estimated Profit",
+        "shipping_charge_column": "Shipping",
+        "order_id_column": "Order ID",
+        "status_column": "Order Status"
+      }
+    }
+  },
+  "historical": {
+    "db_path": "data/history.db",
+    "snapshot_retention_days": 365,
+    "margin_alert_threshold_pct": 5,
+    "margin_alert_window_days": 7
+  }
+}
